@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Мой список дел</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.title }}
+        <button type="submit">Добавить</button>
+    </form>
+    
+    <hr>
+
+
+    <div class="task-list">
+        {% for task in tasks %}
+        <div class="task-item {% if task.completed %}completed{%endif %}">
+            <span>{{ tasl.title }}</span>
+            <small>({{ task.created_at|date:"d.m.Y H:i"}})</small>
+
+            <a href="{% url 'complete_task' task.id %}">
+                {% if task.completed %} Отменит{% else %} Выполнено{% endif %}
+            </a>
+
+            <a href="{% url 'delete_task' task.id %}" style="color: red;">🗑Удалить></a>
+        </div>
+        {% empty %}
+        <p>Пока нет задач. Добавьте первую задач!</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

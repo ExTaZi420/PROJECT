@@ -1,0 +1,21 @@
+# Django
+*.pyc
+*~
+__pycache__
+db.sqlite3
+migrations/
+
+# Virtual environment
+venv/
+env/
+.myvenv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
